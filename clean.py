@@ -80,4 +80,35 @@ df['revenue'] = (df["unit_price"] * df["quantity_sold"]).round(2)
 
 print(df.dtypes)
 
+print('Exercise 5:')
+
+print('Number of duplicated rows', df.duplicated().sum())
+
+df = df.drop_duplicates()
+
+print("Shape after removing duplicates:", df.shape)
+
+print('Exercise 6:')
+
+print(df.describe())
+
+#1. quantity_sold 9999.0000 must be a mistake from human error
+
+#2 Negitive numbers are likly customer returns and refunds 
+
+df = df[df["quantity_sold"] != 9999]
+
+print(df.shape)
+
+print('Exercise 7:')
+
+df.to_csv("data/clean_sales.csv", index=False)
+
+df.to_csv('data/clean_sales.csv')
+
+df_check = pd.read_csv("data/clean_sales.csv")
+df_check.info()
+
+df_check = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
+df_check.info()
 
