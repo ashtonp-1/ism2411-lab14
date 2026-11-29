@@ -26,3 +26,6 @@ print((df.isnull().mean() * 100).round(2))
 
 print('Exercise 2:')
 
+df.columns = df.columns.str.strip().str.lower().str.replace(' ', '_')
+
+print(df.columns.tolist())
