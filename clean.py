@@ -2,11 +2,11 @@ import pandas as pd
 
 print('Self Reflection:')
 
-#1
+#1 Missing valuses are annoying, the missing values could skew the information in some other direction
 
-#2
+#2 I think so, theres the comment block of course but also context clues in the code
 
-#3
+#3 That negitive numbers could be represented by returns, maybe i didnt think that far ahead in a business sense
 
 print('Exercise 1:')
 
