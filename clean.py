@@ -33,9 +33,16 @@ print(df.columns.tolist())
 
 print('Exercise 3:')
 
+# Print shape before removing rows
+
 print(df.shape)
 
+# remove rows with missing values in order_id and order_date columns
+
 df = df.dropna(subset=["order_id", "order_date"])
+
+# Remove currency symbols and commas from unit_price and quantity_sold 
+# Invalid values will be converted to NaN
 
 for col in ["unit_price", "quantity_sold"]:
     df[col] = pd.to_numeric(
@@ -45,11 +52,32 @@ for col in ["unit_price", "quantity_sold"]:
         errors="coerce"
     )
 
+# Fill missing numeric values with their column means.
+
 for col in ["unit_price", "quantity_sold"]:
     df[col] = df[col].fillna(df[col].mean())
 
+# Print shape after removing rows
+
 print(df.shape)
+
+# Check missing values in the targeted columns
 
 print("\nMissing values after cleaning:")
 print(df[["order_id", "order_date", "unit_price", "quantity_sold"]].isnull().sum())
+
+print('Exercise 4:')
+
+df.order_date = pd.to_datetime(df.order_date, errors='coerce')
+
+print('dates converted to NaT:', df["order_date"].isna().sum())
+
+df['unit_price'] = df.unit_price.astype(float)
+
+df['quantity_sold'] = df.quantity_sold.astype(int)
+
+df['revenue'] = (df["unit_price"] * df["quantity_sold"]).round(2)
+
+print(df.dtypes)
+
 
