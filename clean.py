@@ -29,3 +29,27 @@ print('Exercise 2:')
 df.columns = df.columns.str.strip().str.lower().str.replace(' ', '_')
 
 print(df.columns.tolist())
+
+
+print('Exercise 3:')
+
+print(df.shape)
+
+df = df.dropna(subset=["order_id", "order_date"])
+
+for col in ["unit_price", "quantity_sold"]:
+    df[col] = pd.to_numeric(
+        df[col].astype("string")
+        .str.replace("$", "", regex=False)
+        .str.replace(",", "", regex=False),
+        errors="coerce"
+    )
+
+for col in ["unit_price", "quantity_sold"]:
+    df[col] = df[col].fillna(df[col].mean())
+
+print(df.shape)
+
+print("\nMissing values after cleaning:")
+print(df[["order_id", "order_date", "unit_price", "quantity_sold"]].isnull().sum())
+
